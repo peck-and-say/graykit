@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (13-Dec-2026)
+- New type styles to match Peck & Say: `page-title` 32px (the "Settings" screen title) and `dialog-title` 28px ("Enter Your PIN"). `display` 26px is for section titles inside a sheet.
+- Settings shell gets the 32px "Settings" title (`.gk-page-title`) and "Back to Board".
+- Rotate prompt note is 17px, matching the app.
+
 ## 0.1.0 (13-Dec-2026)
 - First version, taken from Peck & Say 0.2.68.
 - Color roles for light (warm neutral) and dark (navy), type scale, spacing, radius, shadows, sizes and durations.
