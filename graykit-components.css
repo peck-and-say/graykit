@@ -96,7 +96,7 @@ body{font-family:var(--font-geo);color:var(--ink);background:var(--bg)}
 /* Rotate prompt */
 .gk-rotate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:var(--space-32);text-align:center;background:var(--bg);border-radius:var(--radius-lg);width:100%;box-sizing:border-box}
 .gk-rotate h2{margin:0;font-size:23px;line-height:28px;font-weight:700;color:var(--ink);white-space:nowrap}
-.gk-rotate p{margin:0;font-size:15px;color:var(--muted)}
+.gk-rotate p{margin:0;font-size:17px;color:var(--muted)}
 .gk-rotate .dev{fill:var(--card);stroke:var(--ink);stroke-width:4}
 .gk-rotate .arr{fill:none;stroke:var(--go-text);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 
