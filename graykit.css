@@ -1,0 +1,100 @@
+/* Graykit Layered Theme v1: generated from tokens.json by tools/build-css.py. Do not edit by hand. */
+@font-face{font-family:'Jost';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/jost-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/jost-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+:root, [data-theme="light"] {
+  --bg: #EDEAE5;
+  --bg-glow: #EDEAE5;
+  --bg-deep: #EDEAE5;
+  --sheet: #F8F6F3;
+  --card: #FFFFFF;
+  --soft: #EEEBE6;
+  --tab: #E3DED6;
+  --line: #D9D4CC;
+  --ink: #2D2A27;
+  --muted: #615C56;
+  --faint: #6C6760;
+  --faint-mark: #8B867F;
+  --inv: #FFFFFF;
+  --go: #3D6B4C;
+  --go-ink: #FFFFFF;
+  --go-soft: #EAF3EC;
+  --go-ring: #9CC5A8;
+  --go-text: #3D6B4C;
+  --danger: #B23A33;
+  --warn: #A27606;
+  --warn-soft: #F7E3B0;
+  --warn-ink: #6E4F05;
+  --sun: #F2B632;
+  --moon: #FFE08A;
+  --elev-1: 0 1px 0 rgba(40,30,20,0.06);
+  --elev-2: 0 1px 0 rgba(40,30,20,0.06), 0 8px 20px rgba(40,30,20,0.07);
+}
+[data-theme="dark"] {
+  --bg: #1F2A42;
+  --bg-glow: #2B3A57;
+  --bg-deep: #1A2338;
+  --sheet: #2A3753;
+  --card: #34425F;
+  --soft: #3A4867;
+  --tab: #25314A;
+  --line: #4A5A7A;
+  --ink: #EEF1F6;
+  --muted: #B4BDD0;
+  --faint: #A0AABF;
+  --faint-mark: #8E99B2;
+  --inv: #1F2A42;
+  --go: #3D6B4C;
+  --go-ink: #FFFFFF;
+  --go-soft: #2C4450;
+  --go-ring: #8ED0C3;
+  --go-text: #7FC495;
+  --danger: #F4A79E;
+  --warn: #FFE08A;
+  --warn-soft: #5A4A1E;
+  --warn-ink: #FFE08A;
+  --sun: #F2B632;
+  --moon: #FFE08A;
+  --elev-1: none;
+  --elev-2: none;
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-sm: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --target-min: 44px;
+  --target-kid: 48px;
+  --row-height: 56px;
+  --say-height: 52px;
+  --spinner: 20px;
+  --fade: 300ms;
+  --spin-turn: 900ms;
+  --hold: 2000ms;
+  --font-geo: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
+  --font-round: Nunito, system-ui, sans-serif;
+  --font-friendly: Fredoka, Nunito, system-ui, sans-serif;
+}
+.gk-type-display{font-family:var(--font-geo);font-size:26px;line-height:32px;font-weight:700}
+.gk-type-title{font-family:var(--font-geo);font-size:23px;line-height:28px;font-weight:700}
+.gk-type-row{font-family:var(--font-geo);font-size:18px;line-height:24px;font-weight:600}
+.gk-type-body{font-family:var(--font-geo);font-size:16px;line-height:22px;font-weight:500}
+.gk-type-control{font-family:var(--font-geo);font-size:15px;line-height:20px;font-weight:600}
+.gk-type-small{font-family:var(--font-geo);font-size:14px;line-height:19px;font-weight:500}
+.gk-type-caption{font-family:var(--font-geo);font-size:13px;line-height:18px;font-weight:600}
+.gk-type-card-label{font-family:var(--font-geo);font-size:22px;line-height:26px;font-weight:600}
