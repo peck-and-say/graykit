@@ -16,7 +16,7 @@ body{font-family:var(--font-geo);color:var(--ink);background:var(--bg)}
 .gk-btn svg{width:22px;height:22px}
 
 /* Icon button and hold ring */
-.gk-icon{width:var(--target-kid);height:var(--target-kid);border-radius:var(--radius-pill);background:var(--tab);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;position:relative;border:0}
+.gk-icon{width:var(--target-kid);height:var(--target-kid);border-radius:var(--radius-pill);background:var(--icon-bg);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;position:relative;border:0}
 .gk-icon svg{width:22px;height:22px}
 .gk-icon--holding::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--go) 0 var(--p,220deg),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
 
@@ -119,6 +119,7 @@ body{font-family:var(--font-geo);color:var(--ink);background:var(--bg)}
 .gk-skin-wood .gk-btn--go{background:linear-gradient(180deg,#5C8A4E,#3D6B4C);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #24412D}
 
 /* About: shared grown-up screen, opened by a long press (2s, no PIN; it changes nothing). */
+/* .gk-scrim is fixed to the whole viewport. Put it straight under <body> (or a portal there): inside a transformed or scaled box (such as a letterboxed 4:3 game area) "fixed" only covers that box. */
 .gk-scrim{position:fixed;inset:0;z-index:30;background:rgba(40,34,28,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center}
 .gk-about{position:relative;width:560px;max-width:calc(100% - 2*var(--space-24));box-sizing:border-box;padding:40px 40px 30px;border-radius:var(--radius-xl);background:var(--sheet);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .gk-about__lockup{display:flex;align-items:center;gap:var(--space-20);margin-top:6px}

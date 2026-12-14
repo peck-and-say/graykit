@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (14-Dec-2026)
+- New color token `icon-bg` for round icon buttons (`.gk-icon`: Back, theme, gear, music): light #E3DED6 (same as `tab`), dark #3A4867 (same as `soft`). In dark, `tab` on `bg` was only 1.1:1, so the buttons looked like floating icons. Tracks (toggle, segmented, closed tabs) keep `tab`. Reported from Super Solver.
+- `.gk-scrim` note: it is `position: fixed; inset: 0`, so it covers the whole viewport only when it sits outside any transformed or scaled box. Render it under `<body>` (or a portal there), not inside a letterboxed game area.
+
 ## 0.1.2 (14-Dec-2026)
 - New shared grown-up screen: **About** (`.gk-scrim`, `.gk-about`, `.gk-close`), taken from Peck & Say 0.2.74. Slots: lockup (logotype, then icon), tagline, "Designed by", version and release date, credits (12px), and the note "Large language models (LLMs) were used to assist development." Opened by a 2 second hold, no PIN; red X or tap outside closes.
 
