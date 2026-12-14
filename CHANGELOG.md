@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.5 (14-Dec-2026)
+- Documented the shared theme setting: Light / Dark / Follow System (follows `prefers-color-scheme`; say "System", never a device name), as shipped in Peck & Say 0.3.0. Docs only; no CSS or token changes.
+
 ## 0.1.4 (14-Dec-2026)
 - Same contents as 0.1.3 below, released under a new number. The 0.1.3 tag on GitHub points at the 0.1.2 commit; use 0.1.4.
 

@@ -43,6 +43,7 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 - Anything in progress shows progress somewhere. The spinner is a fixed green arc turning at one steady speed (`spin-turn`). Never use the Material-style arc that grows and shrinks.
 - While a card's sound plays, the card shows a 20px spinner badge and further sound taps wait.
 - A theme change is one clean fade (`fade`, 300ms).
+- Theme setting (shared Settings › Appearance): three choices, **Light / Dark / Follow System**. Follow System tracks the device's appearance (`prefers-color-scheme`). Say "System", never a device name. The board header's sun/moon button switches Light and Dark in one tap.
 - Grown-up gates need a press-and-hold (`hold`, 2s by default) with a filling ring, then a PIN.
 - Reduced Motion slows the spinner and drops fades.
 
