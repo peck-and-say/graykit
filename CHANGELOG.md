@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 (14-Dec-2026)
+- New shared grown-up screen: **About** (`.gk-scrim`, `.gk-about`, `.gk-close`), taken from Peck & Say 0.2.74. Slots: lockup (logotype, then icon), tagline, "Designed by", version and release date, credits (12px), and the note "Large language models (LLMs) were used to assist development." Opened by a 2 second hold, no PIN; red X or tap outside closes.
+
 ## 0.1.1 (13-Dec-2026)
 - New type styles to match Peck & Say: `page-title` 32px (the "Settings" screen title) and `dialog-title` 28px ("Enter Your PIN"). `display` 26px is for section titles inside a sheet.
 - Settings shell gets the 32px "Settings" title (`.gk-page-title`) and "Back to Board".

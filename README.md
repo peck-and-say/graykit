@@ -54,7 +54,7 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 
 ## Shared grown-up screens
 
-The PIN pad, rotate prompt, Settings shell, update button and version footer are identical in every app and always use the plain base, whatever Skin the app wears. Each app's repo logs every change to them in `docs/SHARED-SCREENS.md`, so the other apps can sync.
+The PIN pad, rotate prompt, Settings shell, update button, version footer and About screen are identical in every app and always use the plain base, whatever Skin the app wears. Each app's repo logs every change to them in `docs/SHARED-SCREENS.md`, so the other apps can sync.
 
 ## Using it in an app
 
