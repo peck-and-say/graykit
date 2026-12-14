@@ -77,7 +77,7 @@ Set the theme on the root: `<html data-theme="light">` or `data-theme="dark"`.
 
 1. Edit `tokens.json` (or `graykit-components.css`).
 2. Run `python3 tools/build-css.py` to regenerate `graykit.css`.
-3. Note the change in `CHANGELOG.md` and bump the version.
+3. Note the change in `CHANGELOG.md` and bump the version. Pushing to main with a new top version in `CHANGELOG.md` makes the tag and GitHub release automatically (`.github/workflows/release.yml`, no "v" in tag names).
 4. Each app copies the new version in when it is ready.
 
 ## Files

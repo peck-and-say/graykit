@@ -1,0 +1,32 @@
+# Tags and publishes a GitHub release whenever the top version in CHANGELOG.md is new.
+# Tag names have no "v" (0.1.5). If the tag already exists, nothing happens.
+name: Release from CHANGELOG
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the newest version and its notes
+        id: v
+        run: |
+          ver=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -d' ' -f2)
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          awk -v v="$ver" '$0 ~ "^## "v {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          cat notes.md
+      - name: Create tag and release if new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.v.outputs.ver }}
+        run: |
+          if [ -z "$VER" ]; then echo "No version found"; exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$VER" >/dev/null; then
+            echo "Tag $VER already exists; nothing to do."; exit 0
+          fi
+          gh release create "$VER" --target "$GITHUB_SHA" --title "$VER" --notes-file notes.md
