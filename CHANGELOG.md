@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 (14-Dec-2026)
+- New `.gk-scrim--stage` for apps that scale a fixed stage: the scrim sits inside the stage, so its card (About, PIN) scales with it, and bleeds `--gk-bleed` (default 100vmax) past the stage edges, so the bars around the stage dim too. Reported from Super Solver: moving `.gk-scrim` under `<body>` stopped the card scaling.
+- New README section "Scaled stage": what goes inside the 1133 x 744 stage, what goes under `<body>`, and where scrims go.
+
 ## 0.1.5 (14-Dec-2026)
 - Documented the shared theme setting: Light / Dark / Follow System (follows `prefers-color-scheme`; say "System", never a device name), as shipped in Peck & Say 0.3.0. Docs only; no CSS or token changes.
 

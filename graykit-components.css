@@ -119,8 +119,10 @@ body{font-family:var(--font-geo);color:var(--ink);background:var(--bg)}
 .gk-skin-wood .gk-btn--go{background:linear-gradient(180deg,#5C8A4E,#3D6B4C);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #24412D}
 
 /* About: shared grown-up screen, opened by a long press (2s, no PIN; it changes nothing). */
-/* .gk-scrim is fixed to the whole viewport. Put it straight under <body> (or a portal there): inside a transformed or scaled box (such as a letterboxed 4:3 game area) "fixed" only covers that box. */
+/* .gk-scrim is fixed to the whole viewport when it sits outside any transformed box. Inside a scaled stage, "fixed" only covers the stage: use .gk-scrim.gk-scrim--stage there (below). */
 .gk-scrim{position:fixed;inset:0;z-index:30;background:rgba(40,34,28,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center}
+/* Inside a scaled fixed-size stage (e.g. 1133x744 scaled to fit, letterboxed on iPhone): keep the scrim INSIDE the stage so the sheet scales with it, and let it bleed past the stage edges to cover the side bars. The stage and its parents must not clip (no overflow:hidden). */
+.gk-scrim--stage{position:absolute;inset:calc(-1*var(--gk-bleed,100vmax));padding:var(--gk-bleed,100vmax);box-sizing:border-box}
 .gk-about{position:relative;width:560px;max-width:calc(100% - 2*var(--space-24));box-sizing:border-box;padding:40px 40px 30px;border-radius:var(--radius-xl);background:var(--sheet);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .gk-about__lockup{display:flex;align-items:center;gap:var(--space-20);margin-top:6px}
 .gk-about__icon{width:96px;height:96px;border-radius:22px;flex:none;overflow:hidden}

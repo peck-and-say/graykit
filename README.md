@@ -57,6 +57,17 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 
 The PIN pad, rotate prompt, Settings shell, update button, version footer and About screen are identical in every app and always use the plain base, whatever Skin the app wears. Each app's repo logs every change to them in `docs/SHARED-SCREENS.md`, so the other apps can sync.
 
+
+## Scaled stage (fixed-size apps)
+
+Both apps draw a fixed 1133 × 744 stage (iPad mini landscape) and scale it to fit the screen. On an iPhone, or any screen with a different shape, side or top bars are left around it.
+
+- **Inside the stage** (scales with it): the board, tabs, strip, tiles, sheets, and the cards and dialogs on top of them (About, PIN pad, Add Card). Size them in stage pixels.
+- **Outside the stage, under `<body>`** (covers the real screen, never scales): the page background and bars (`bg`), the rotate prompt, and the iPad status-bar fill.
+- **Scrims dim the whole screen but their card scales with the stage.** Put the scrim inside the stage with `.gk-scrim.gk-scrim--stage`. It bleeds `--gk-bleed` (default `100vmax`) past every stage edge, so the bars dim too, and the card stays a child of the stage. Plain `.gk-scrim` (`position: fixed`) only covers the whole screen when it is not inside a transformed box. A transform turns "fixed" into "fixed to that box".
+- Nothing between the scrim and `<body>` may clip it: no `overflow: hidden` on the stage or its parents (clip inside the board instead).
+- Scale with `transform: scale()` on the stage only, never on a parent of `<body>`-level layers.
+
 ## Using it in an app
 
 Apps are plain HTML, CSS and JS with no build step. Copy a tagged version of these files into the app (for example into `graykit/`) and load them first:
