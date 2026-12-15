@@ -15,7 +15,7 @@ themed = t['color']['tokens'] + t.get('shadow', {}).get('tokens', [])
 for th in themes:
     sel = ':root, [data-theme="%s"]' % th if th == first else '[data-theme="%s"]' % th
     out.append(sel + ' {\n' + '\n'.join('  --%s: %s;' % (k['name'], val(k, th)) for k in themed) + '\n}')
-plain = []
+plain = ['  --%s: %s;' % (k['name'], k['value']) for k in t['color'].get('fixed', [])]
 for fam in ('spacing', 'radius', 'size', 'duration'):
     plain += ['  --%s: %s;' % (k['name'], k['value']) for k in t.get(fam, {}).get('tokens', [])]
 plain += ['  --font-%s: %s;' % (k, v) for k, v in t['type']['families'].items()]

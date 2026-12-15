@@ -68,6 +68,8 @@
   --elev-2: none;
 }
 :root {
+  --page-light: #EDEAE5;
+  --page-dark: #1F2A42;
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;

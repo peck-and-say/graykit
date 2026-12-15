@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7 (15-Dec-2026)
+- New doc `docs/STATUS-BAR.md`: the status bar setup that works (Peck & Say 0.3.4, copied by Super Solver). `apple-mobile-web-app-status-bar-style` black-translucent; `theme-color` meta and manifest `theme_color` + `background_color` #1F2A42; html, body and a full-bleed layer behind the app switch live between #EDEAE5 (light) and #1F2A42 (dark); no extra top strip and no early color paint. Warns that iPadOS reads the status bar meta and manifest only when the icon is added: test every change with backup, remove icon, add again, restore.
+- New fixed color tokens `--page-light` (#EDEAE5) and `--page-dark` (#1F2A42), the page colors for both themes, set on `:root` so code can read both at once. They equal `bg` in each theme.
+- Stage fit guidance (in the same doc): height = min(innerHeight, visualViewport.height, the screen's short side in landscape), refit on orientationchange. From Super Solver 0.1.21 (fixed the bottom cut off on iPhone 16 Pro Max).
+- README: the scaled-stage section no longer lists an iPad status-bar fill.
+
 ## 0.1.6 (14-Dec-2026)
 - New `.gk-scrim--stage` for apps that scale a fixed stage: the scrim sits inside the stage, so its card (About, PIN) scales with it, and bleeds `--gk-bleed` (default 100vmax) past the stage edges, so the bars around the stage dim too. Reported from Super Solver: moving `.gk-scrim` under `<body>` stopped the card scaling.
 - New README section "Scaled stage": what goes inside the 1133 x 744 stage, what goes under `<body>`, and where scrims go.

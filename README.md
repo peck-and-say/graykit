@@ -63,10 +63,14 @@ The PIN pad, rotate prompt, Settings shell, update button, version footer and Ab
 Both apps draw a fixed 1133 × 744 stage (iPad mini landscape) and scale it to fit the screen. On an iPhone, or any screen with a different shape, side or top bars are left around it.
 
 - **Inside the stage** (scales with it): the board, tabs, strip, tiles, sheets, and the cards and dialogs on top of them (About, PIN pad, Add Card). Size them in stage pixels.
-- **Outside the stage, under `<body>`** (covers the real screen, never scales): the page background and bars (`bg`), the rotate prompt, and the iPad status-bar fill.
+- **Outside the stage, under `<body>`** (covers the real screen, never scales): the page background and bars (`bg`), and the rotate prompt. There is no separate status-bar fill: see [docs/STATUS-BAR.md](docs/STATUS-BAR.md).
 - **Scrims dim the whole screen but their card scales with the stage.** Put the scrim inside the stage with `.gk-scrim.gk-scrim--stage`. It bleeds `--gk-bleed` (default `100vmax`) past every stage edge, so the bars dim too, and the card stays a child of the stage. Plain `.gk-scrim` (`position: fixed`) only covers the whole screen when it is not inside a transformed box. A transform turns "fixed" into "fixed to that box".
 - Nothing between the scrim and `<body>` may clip it: no `overflow: hidden` on the stage or its parents (clip inside the board instead).
 - Scale with `transform: scale()` on the stage only, never on a parent of `<body>`-level layers.
+
+## Status bar and page color
+
+Home screen web apps use one tested setup for the status bar, `theme-color`, the manifest colors and the page color (`--page-light` / `--page-dark`). It is in [docs/STATUS-BAR.md](docs/STATUS-BAR.md), with the stage fit code. iPadOS reads the status bar meta and the manifest only when the icon is added, so test every change by backing up, removing the icon, adding it again and restoring.
 
 ## Using it in an app
 
@@ -100,6 +104,7 @@ Set the theme on the root: `<html data-theme="light">` or `data-theme="dark"`.
 | `graykit-components.css` | Base components |
 | `fonts/`, `licenses/` | Jost, Nunito, Fredoka (SIL Open Font License) |
 | `tools/build-css.py` | Rebuilds `graykit.css` |
+| `docs/STATUS-BAR.md` | Status bar, page color and stage fit setup for home screen web apps |
 ## Fonts
 
 Jost, Nunito and Fredoka are included under the SIL Open Font License (see `licenses/`). Futura is the system font on Apple devices and is not shipped.
