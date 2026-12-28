@@ -57,6 +57,14 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 
 The PIN pad, rotate prompt, Settings shell, update button, version footer and About screen are identical in every app and always use the plain base, whatever Skin the app wears. Each app's repo logs every change to them in `docs/SHARED-SCREENS.md`, so the other apps can sync.
 
+### Rotate prompt wording
+
+Every app shows the same two lines, with its own device and app name filled in:
+
+- Heading (Title Case, one line): **Rotate Your iPhone** / **Rotate Your iPad** / **Rotate Your Device** (any other device).
+- Note: **"[App Name] only works in landscape orientation."** For example, "Peck & Say only works in landscape orientation."
+
+Device test: user agent iPhone/iPod = iPhone; iPad, or Macintosh with touch = iPad; anything else = Device. The drawing follows the same test. Never say "sideways".
 
 ## Scaled stage (fixed-size apps)
 

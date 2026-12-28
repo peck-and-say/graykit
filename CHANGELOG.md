@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.8 (28-Dec-2026)
+- Rotate prompt wording is now a shared rule (README, "Rotate prompt wording"): heading "Rotate Your iPhone" / "Rotate Your iPad" / "Rotate Your Device", note "[App Name] only works in landscape orientation." Replaces "Turn Your … Sideways" and "… is made for landscape." From Peck & Say 0.3.11. Docs and token sample only; no CSS changes.
+
 ## 0.1.7 (15-Dec-2026)
 - New doc `docs/STATUS-BAR.md`: the status bar setup that works (Peck & Say 0.3.4, copied by Super Solver). `apple-mobile-web-app-status-bar-style` black-translucent; `theme-color` meta and manifest `theme_color` + `background_color` #1F2A42; html, body and a full-bleed layer behind the app switch live between #EDEAE5 (light) and #1F2A42 (dark); no extra top strip and no early color paint. Warns that iPadOS reads the status bar meta and manifest only when the icon is added: test every change with backup, remove icon, add again, restore.
 - New fixed color tokens `--page-light` (#EDEAE5) and `--page-dark` (#1F2A42), the page colors for both themes, set on `:root` so code can read both at once. They equal `bg` in each theme.
