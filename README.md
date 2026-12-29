@@ -37,6 +37,26 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 - **Touch.** At least 44px on grown-up screens (`target-min`) and 48px for anything a child can reach (`target-kid`).
 - **Contrast.** Text is 4.5:1 or better on its surface in both themes. `faint-mark` and `warn` are for marks and icons only, never small text.
 
+### Nested corners
+
+When a rounded box sits inside another rounded box and follows its corners, the inner radius is the larger of (outer radius - gap) and (outer radius x 2/3):
+
+```css
+border-radius: max(calc(var(--gk-outer-radius) - var(--gk-gap)), calc(var(--gk-outer-radius) * 2 / 3));
+```
+
+- `--gk-outer-radius` is the outer box's radius, for example `var(--radius-lg)`.
+- `--gk-gap` is the full distance between the two edges, including any border.
+- Buttons and pills keep their own radius.
+
+The `.gk-nested` class in `graykit-components.css` applies the rule. Set both variables on the outer or the inner box; there are no defaults. For a third box inside the second, set them again.
+
+```html
+<div style="border-radius: var(--radius-lg); padding: var(--space-8); --gk-outer-radius: var(--radius-lg); --gk-gap: var(--space-8)">
+  <div class="gk-nested">…</div> <!-- 24 - 8 = 16px -->
+</div>
+```
+
 ## Motion and feedback
 
 - Every tap sounds or moves right away. Nothing may feel broken or silent.

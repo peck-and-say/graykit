@@ -134,3 +134,8 @@ body{font-family:var(--font-geo);color:var(--ink);background:var(--bg)}
 .gk-close{position:absolute;top:14px;right:14px;width:var(--target-min);height:var(--target-min);border-radius:var(--radius-pill);background:var(--soft);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .gk-close svg{width:20px;height:20px}
 .gk-close path{stroke:var(--danger);stroke-width:3;stroke-linecap:round}
+
+/* Nested corners: a rounded box that sits inside another rounded box and follows its corners.
+   Set --gk-outer-radius (the outer box's radius) and --gk-gap (full distance between the two edges, any border included) on the outer or the inner box.
+   Not for buttons or pills: they keep their own radius. See README, "Nested corners". */
+.gk-nested{border-radius:max(calc(var(--gk-outer-radius) - var(--gk-gap)),calc(var(--gk-outer-radius)*2/3))}

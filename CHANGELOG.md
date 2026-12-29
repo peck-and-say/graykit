@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9 (29-Dec-2026)
+- New nested corner rule (README, "Nested corners"): inner radius = the larger of (outer radius - gap) and (outer radius x 2/3), where the gap is the full distance between the two edges, including any border. For a rounded box that sits inside another and follows its corners. Buttons and pills keep their own radius.
+- New class `.gk-nested` applies it, from `--gk-outer-radius` and `--gk-gap`. No existing corners changed.
+
 ## 0.1.8 (28-Dec-2026)
 - Rotate prompt wording is now a shared rule (README, "Rotate prompt wording"): heading "Rotate Your iPhone" / "Rotate Your iPad" / "Rotate Your Device", note "[App Name] only works in landscape orientation." Replaces "Turn Your … Sideways" and "… is made for landscape." From Peck & Say 0.3.11. Docs and token sample only; no CSS changes.
 
