@@ -48,6 +48,7 @@ border-radius: max(calc(var(--gk-outer-radius) - var(--gk-gap)), calc(var(--gk-o
 - `--gk-outer-radius` is the outer box's radius, for example `var(--radius-lg)`.
 - `--gk-gap` is the full distance between the two edges, including any border.
 - Buttons and pills keep their own radius.
+- The rule is mainly for cards inside cards. For other items inside rounded corners, treat it as a guide and decide case by case.
 
 The `.gk-nested` class in `graykit-components.css` applies the rule. Set both variables on the outer or the inner box; there are no defaults. For a third box inside the second, set them again.
 
