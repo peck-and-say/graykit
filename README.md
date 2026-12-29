@@ -33,7 +33,7 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 - **Color.** Named by job, not hue. Light is a slightly warm neutral (`bg` #EDEAE5, `sheet` #F8F6F3, `card` #FFFFFF). Dark is navy (`bg` #1F2A42 with a soft radial light from `bg-glow` to `bg-deep`), never black. Neither theme uses pure white or pure black as a background. `go` (#3D6B4C) is the one action color.
 - **Depth.** Light uses two soft warm shadows (`elev-1`, `elev-2`). Dark uses no shadows: surfaces step up in tone (`bg`, `sheet`, `card`, `soft`).
 - **Type.** Geometric (Futura on Apple devices, Jost elsewhere) is the default, because its simple "a" and "g" match the letters children learn to write. Rounded (Nunito) and Friendly (Fredoka) are options. Never Comic Sans or Papyrus. Smallest text is 13px. Inputs are 16px so iOS never zooms.
-- **Shape.** Everything is soft. Buttons, toggles and chips are pills. Tiles and rows use `radius-md`, the strip `radius-lg`, and sheets `radius-xl`.
+- **Shape.** Everything is soft. Buttons, toggles and chips are pills. Tiles and rows use `radius-md` (tiles and setting cards on a sheet follow the nested corner rule below), the strip `radius-lg`, and sheets `radius-xl`.
 - **Touch.** At least 44px on grown-up screens (`target-min`) and 48px for anything a child can reach (`target-kid`).
 - **Contrast.** Text is 4.5:1 or better on its surface in both themes. `faint-mark` and `warn` are for marks and icons only, never small text.
 
@@ -50,7 +50,7 @@ border-radius: max(calc(var(--gk-outer-radius) - var(--gk-gap)), calc(var(--gk-o
 - Buttons and pills keep their own radius.
 - The rule is mainly for cards inside cards. For other items inside rounded corners, treat it as a guide and decide case by case.
 
-The `.gk-nested` class in `graykit-components.css` applies the rule. Set both variables on the outer or the inner box; there are no defaults. For a third box inside the second, set them again.
+The `.gk-nested` class in `graykit-components.css` applies the rule. Set both variables on the outer or the inner box. `.gk-sheet` and the Settings sheet already set them (28px radius, 24px gap), so card tiles and setting cards on a sheet are 18.7px. If you change a sheet's padding, change `--gk-gap` too. For a third box inside the second, set them again.
 
 ```html
 <div style="border-radius: var(--radius-lg); padding: var(--space-8); --gk-outer-radius: var(--radius-lg); --gk-gap: var(--space-8)">

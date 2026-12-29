@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10 (29-Dec-2026)
+- Cards inside cards now follow the nested corner rule: setting cards (`.gk-set`) in the Settings sheet and card tiles (`.gk-tile`) on a `.gk-sheet` go from 20px to 18.7px. Tiles and setting cards anywhere else stay 20px. Text fields, buttons and pills are unchanged.
+- `.gk-sheet` and the Settings sheet now set `--gk-outer-radius` and `--gk-gap`, so `.gk-nested` works on them without extra setup. If an app changes a sheet's padding, it should change `--gk-gap` too.
+- README: the rule is mainly for cards inside cards; other items inside rounded corners are decided case by case.
+
 ## 0.1.9 (29-Dec-2026)
 - New nested corner rule (README, "Nested corners"): inner radius = the larger of (outer radius - gap) and (outer radius x 2/3), where the gap is the full distance between the two edges, including any border. For a rounded box that sits inside another and follows its corners. Buttons and pills keep their own radius.
 - New class `.gk-nested` applies it, from `--gk-outer-radius` and `--gk-gap`. No existing corners changed.
