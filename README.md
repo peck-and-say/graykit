@@ -28,6 +28,22 @@ A later sibling, Graykit Pro, will cover more adult interfaces. Nothing here app
 - Speak to grown-ups plainly and briefly. Settings pages stay lean: one line per row. Explanations go behind an (i) popover and warnings behind a (!) popover, never in inline text blocks.
 - Dates read DD-MMM-YYYY ("13-Dec-2026").
 
+### Name the action, not the gesture
+
+Instructions never tell the reader to "tap", "click", "touch" or "press". Name the control, the action or the result, and stop there. This covers everything a person reads, and labels read by screen readers.
+
+| Not this | This |
+|---|---|
+| Update Ready · Tap to Install | Install Update |
+| Tap the red button to record | Ready to Record |
+| Press and hold the lock for 2 seconds. A quick tap does nothing, so little fingers can't get in. | Hold the lock for 2 seconds. Letting go early does nothing, so little fingers can't get in. |
+| Press-and-Hold Time | Hold Time |
+
+- "Hold" and "drag" are fine: they are the action itself.
+- "Press" is only for a physical button, such as the iPad's top button.
+- Exception: a setting that controls a gesture may name it. "Tap or Drag" and "Drag Only" are good option names, and the setting's (i) popover may use the same words.
+- Don't describe what the reader can already see (colors, shapes, where a button is).
+
 ## Visual foundations
 
 - **Color.** Named by job, not hue. Light is a slightly warm neutral (`bg` #EDEAE5, `sheet` #F8F6F3, `card` #FFFFFF). Dark is navy (`bg` #1F2A42 with a soft radial light from `bg-glow` to `bg-deep`), never black. Neither theme uses pure white or pure black as a background. `go` (#3D6B4C) is the one action color.
@@ -96,6 +112,19 @@ Both apps draw a fixed 1133 × 744 stage (iPad mini landscape) and scale it to f
 - **Scrims dim the whole screen but their card scales with the stage.** Put the scrim inside the stage with `.gk-scrim.gk-scrim--stage`. It bleeds `--gk-bleed` (default `100vmax`) past every stage edge, so the bars dim too, and the card stays a child of the stage. Plain `.gk-scrim` (`position: fixed`) only covers the whole screen when it is not inside a transformed box. A transform turns "fixed" into "fixed to that box".
 - Nothing between the scrim and `<body>` may clip it: no `overflow: hidden` on the stage or its parents (clip inside the board instead).
 - Scale with `transform: scale()` on the stage only, never on a parent of `<body>`-level layers.
+
+### Wide layout (optional)
+
+On screens much wider than an iPad, an app may draw its kid screens on a second, wider stage, so they fill the screen. The iPad layout doesn't change, and the arrangement stays the same on every screen: only sizes and spacing change. Super Solver has used these values since 0.5.50 (`js/wide.js` and `css/wide.css` in super-solver/app).
+
+| What | Value |
+|---|---|
+| Starts at | Width at least 1.7 times the height. iPads are 1.33 to 1.53; most phones and PC windows are 1.77 and up |
+| Stage | 440 units tall, as wide as the screen. k = free screen height / 440 |
+| Side margins | The larger of `env(safe-area-inset-left)` and `env(safe-area-inset-right)`, plus 3px, used on both sides; never under 14 units |
+| Round buttons | `clamp(46, 44 / k, 64)` units, so never under 44 real px |
+| Header text | Title 23 units. The line under it `max(13, 13 / k)` units, so never under 13 real px |
+| Not changed | Settings, PIN pad, Grown-Ups Only and About keep the 1133 × 744 stage |
 
 ## Status bar and page color
 

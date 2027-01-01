@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.11 (31-Dec-2026)
+- New wording rule (README, "Name the action, not the gesture"): instructions never say "tap", "click", "touch" or "press"; name the control, the action or the result. "Hold" and "drag" are fine, "press" is only for physical buttons, and a setting that controls a gesture may name it ("Tap or Drag").
+- `.gk-scrim` is navy in dark, `rgba(16,22,36,.45)`, instead of brown. Light is unchanged. Apps that override it can drop their own rule. No shadow change: dark has no brown shadows here.
+- New guidance for an optional wide layout on phones and PC windows (README, "Wide layout"), from Super Solver 0.5.50. One change from its values: the line under the title is never under 13 real px (was 12.5 units), the smallest text size in Graykit.
+
 ## 0.1.10 (29-Dec-2026)
 - Cards inside cards now follow the nested corner rule: setting cards (`.gk-set`) in the Settings sheet and card tiles (`.gk-tile`) on a `.gk-sheet` go from 20px to 18.7px. Tiles and setting cards anywhere else stay 20px. Text fields, buttons and pills are unchanged.
 - `.gk-sheet` and the Settings sheet now set `--gk-outer-radius` and `--gk-gap`, so `.gk-nested` works on them without extra setup. If an app changes a sheet's padding, it should change `--gk-gap` too.
